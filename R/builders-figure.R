@@ -146,7 +146,9 @@ fig_meanci <- function(df, ctx = fig_ctx(), value_col = "AVAL", ci = 0.95, point
 #' Box plot by visit
 #'
 #' @inheritParams fig_meanci
-#' @param jitter Overlay individual points?
+#' @param jitter Overlay individual points? Points are spread horizontally
+#'   around their group's box by a fixed offset sequence, so no random numbers
+#'   are used and the plot is the same in every run.
 #' @return A ggplot.
 #' @family figure builders
 #' @examples
@@ -166,11 +168,28 @@ fig_boxplot <- function(df, ctx = fig_ctx(), value_col = "AVAL", jitter = TRUE,
     ggplot2::geom_boxplot(alpha = 0.55, width = 0.55, outlier.shape = NA, colour = "black",
                           linewidth = 0.4, position = dodge)
   if (jitter) {
-    p <- p + ggplot2::geom_point(alpha = 0.5, size = 0.9,
-                                 position = ggplot2::position_jitterdodge(jitter.width = 0.15, dodge.width = 0.8, seed = 1))
+    p <- p + ggplot2::geom_point(data = spread_points(d, f$visit_col),
+                                 ggplot2::aes(x = .data$.x), alpha = 0.5, size = 0.9)
   }
   p + colour_scale(d$.grp, cfg, f$grouped, aesthetics = c("colour", "fill")) +
     ggplot2::labs(x = NULL, y = y_label(d, value_col)) + theme_tlf_submission(base_size, config = cfg)
+}
+
+spread_points <- function(df, visit_col, dodge_width = 0.8, spread_width = 0.15) {
+  x <- as.integer(df[[visit_col]])
+  out <- df
+  out$.x <- x
+  for (v in sort(unique(x))) {
+    i <- which(x == v)
+    g <- droplevels(df$.grp[i])
+    k <- as.integer(g)
+    n <- nlevels(g)
+    step <- dodge_width / n
+    m <- matrix(as.numeric(intToBits(seq_along(i))), nrow = 32)
+    off <- min(spread_width, step) * (colSums(m * 0.5 / 2^(0:31)) - 0.5)
+    out$.x[i] <- v + (k - (n + 1) / 2) * step + off
+  }
+  out
 }
 
 #' Individual-subject lines with an optional mean overlay
