@@ -15,6 +15,13 @@ listing_cols_lab
 
 Named character vectors.
 
+## Value
+
+A named character vector (class `character`). Names are analysis data
+column names and values are the display headers that
+[`tbl_listing()`](https://yanmingyu92.github.io/tlfstack/reference/tbl_listing.md)
+uses for a listing; columns absent from the data are skipped.
+
 ## Examples
 
 ``` r

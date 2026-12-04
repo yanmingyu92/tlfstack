@@ -33,7 +33,9 @@ fig_boxplot(
 
 - jitter:
 
-  Overlay individual points?
+  Overlay individual points? Points are spread horizontally around their
+  group's box by a fixed offset sequence, so no random numbers are used
+  and the plot is the same in every run.
 
 - base_size:
 
