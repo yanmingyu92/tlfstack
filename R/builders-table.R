@@ -494,6 +494,9 @@ tbl_listing <- function(df, cols, sort_by = c("USUBJID", "AVISITN", "PARAMCD", "
 #' [tbl_listing()].
 #'
 #' @format Named character vectors.
+#' @return A named character vector (class character). Names are analysis data
+#'   column names and values are the display headers that [tbl_listing()] uses
+#'   for a listing; columns absent from the data are skipped.
 #' @examples
 #' listing_cols_ae
 #' @name listing_cols

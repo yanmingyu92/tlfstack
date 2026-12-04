@@ -146,7 +146,8 @@ fig_meanci <- function(df, ctx = fig_ctx(), value_col = "AVAL", ci = 0.95, point
 #' Box plot by visit
 #'
 #' @inheritParams fig_meanci
-#' @param jitter Overlay individual points?
+#' @param jitter Overlay individual points? Points are dodged next to the box
+#'   without random jitter, so the plot is deterministic.
 #' @return A ggplot.
 #' @family figure builders
 #' @examples
@@ -167,7 +168,7 @@ fig_boxplot <- function(df, ctx = fig_ctx(), value_col = "AVAL", jitter = TRUE,
                           linewidth = 0.4, position = dodge)
   if (jitter) {
     p <- p + ggplot2::geom_point(alpha = 0.5, size = 0.9,
-                                 position = ggplot2::position_jitterdodge(jitter.width = 0.15, dodge.width = 0.8, seed = 1))
+                                 position = dodge)
   }
   p + colour_scale(d$.grp, cfg, f$grouped, aesthetics = c("colour", "fill")) +
     ggplot2::labs(x = NULL, y = y_label(d, value_col)) + theme_tlf_submission(base_size, config = cfg)

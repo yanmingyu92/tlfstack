@@ -8,6 +8,12 @@
 \format{
 Named character vectors.
 }
+\value{
+A named character vector (class \code{character}). Names are
+analysis data column names and values are the display
+headers that \code{\link[=tbl_listing]{tbl_listing()}} uses
+for a listing; columns absent from the data are skipped.
+}
 \usage{
 listing_cols_ae
 

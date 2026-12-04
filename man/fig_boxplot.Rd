@@ -20,7 +20,8 @@ fig_boxplot(
 
 \item{value_col}{\code{"AVAL"} or \code{"CHG"}.}
 
-\item{jitter}{Overlay individual points?}
+\item{jitter}{Overlay individual points? Points are dodged next to the box
+without random jitter, so the plot is deterministic.}
 
 \item{base_size}{Font size; \code{NULL} uses the configuration.}
 
